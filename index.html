@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yugang Wang | 王钰刚</title>
+<style>
+:root{--fg:#222;--muted:#666;--accent:#1f5fa8;--bg:#fff;--line:#eee}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.7 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:40px 24px;display:flex;gap:48px}
+aside{width:230px;flex-shrink:0;position:sticky;top:40px;align-self:flex-start;text-align:center}
+aside img{width:180px;height:180px;border-radius:50%;object-fit:cover;background:#ddd}
+aside h1{font-size:22px;margin:14px 0 4px}
+aside p{margin:4px 0;color:var(--muted);font-size:14px}
+main{flex:1;min-width:0}
+h2{font-size:22px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-top:36px}
+h2:first-child{margin-top:0}
+ul{padding-left:20px}li{margin:6px 0}
+.date{color:var(--muted);font-size:14px;margin-left:6px}
+.lang{position:fixed;top:14px;right:18px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:14px}
+@media(max-width:720px){.wrap{flex-direction:column;gap:20px}aside{position:static;width:100%}}
+</style>
+</head>
+<body>
+<button class="lang" id="langBtn"></button>
+<div class="wrap">
+  <aside>
+    <img src="assets/avatar.jpg" alt="avatar" onerror="this.style.visibility='hidden'">
+    <h1 data-i18n="name"></h1>
+    <p data-i18n="title"></p>
+    <p data-i18n="affil"></p>
+    <p><a href="mailto:TODO@example.com">Email</a> · <a href="https://iflowai.cn" target="_blank">iflowai.cn</a></p>
+  </aside>
+  <main id="content"></main>
+</div>
+<script>
+const I18N = {
+  zh: {
+    name: "王钰刚",
+    title: "司南智枢 创始人",
+    affil: "上海交通大学 · 上海创智学院",
+    toggle: "English",
+    html: `
+<h2>关于我</h2>
+<p>我是<a href="https://iflowai.cn" target="_blank">司南智枢</a>创始人，同时是上海交通大学与上海创智学院联合培养博士生（2026 级），导师为上海交通大学<a href="https://thinklab.sjtu.edu.cn/" target="_blank">严骏驰教授</a>。</p>
+<p>司南智枢专注于金融智能：</p>
+<ul>
+  <li>为金融机构与专业投资者提供金融智能解决方案；</li>
+  <li>为基座模型厂商提供提升模型金融能力的训练数据与定制化训练环境沙箱。</li>
+</ul>
+<h2>教育经历</h2>
+<ul>
+  <li><b>上海交通大学 &amp; 上海创智学院</b>，联合培养博士生 <span class="date">2026 – 至今</span><br>导师：<a href="https://thinklab.sjtu.edu.cn/" target="_blank">严骏驰教授</a></li>
+  <li><b>上海交通大学</b>，本科生 <span class="date">2022 – 2026</span></li>
+</ul>
+<h2>工作与实习经历</h2>
+<ul>
+  <li><b>司南智枢</b>，创始人</li>
+  <li><b>上海人工智能实验室</b>，实习</li>
+  <li><b>米哈游</b>，实习</li>
+  <li><b>姚泾河资本</b>，实习</li>
+  <li><b>腾讯</b>，实习</li>
+</ul>
+<h2>荣誉奖项</h2>
+<ul>
+  <li>国家奖学金</li>
+</ul>`
+  },
+  en: null // 中文版定稿后补充
+};
+function render(lang){
+  const d = I18N[lang] || I18N.zh;
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(e => e.textContent = d[e.dataset.i18n]);
+  document.getElementById("content").innerHTML = d.html;
+  document.getElementById("langBtn").textContent = lang === "zh" ? "English" : "中文";
+  localStorage.setItem("lang", lang);
+}
+let cur = localStorage.getItem("lang") || "en";
+document.getElementById("langBtn").onclick = () => render(cur = cur === "zh" ? "en" : "zh");
+render(cur);
+</script>
+</body>
+</html>
