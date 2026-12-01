@@ -41,7 +41,6 @@ const I18N = {
     name: "王钰刚",
     title: "司南智枢 创始人",
     affil: "上海交通大学 · 上海创智学院",
-    toggle: "English",
     html: `
 <h2>关于我</h2>
 <p>我是<a href="https://iflowai.cn" target="_blank">司南智枢</a>创始人，同时是上海交通大学与上海创智学院联合培养博士生（2026 级），导师为上海交通大学<a href="https://thinklab.sjtu.edu.cn/" target="_blank">严骏驰教授</a>。</p>
@@ -53,7 +52,7 @@ const I18N = {
 </ul>
 <h2>新闻动态</h2>
 <ul>
-  <li><span class="date">2026.11</span> 司南智枢金融训练环境沙箱获得字节跳动采购意向。</li>
+  <li><span class="date">2026.11</span> 司南智枢金融训练环境沙箱获得头部互联网大厂采购。</li>
 </ul>
 <h2>教育经历</h2>
 <ul>
@@ -63,17 +62,45 @@ const I18N = {
 <h2>工作与实习经历</h2>
 <ul>
   <li><b>司南智枢</b>，创始人</li>
-  <li><b>上海人工智能实验室</b>，实习</li>
-  <li><b>米哈游</b>，实习</li>
-  <li><b>姚泾河资本</b>，实习</li>
-  <li><b>腾讯</b>，实习</li>
+  <li>曾在<b>上海人工智能实验室</b>、<b>米哈游</b>、<b>姚泾河资本</b>、<b>腾讯</b>等机构实习。</li>
 </ul>
 <h2>荣誉奖项</h2>
 <ul>
   <li>国家奖学金</li>
 </ul>`
   },
-  en: null // 中文版定稿后补充
+  en: {
+    name: "Yugang Wang",
+    title: "Founder, iFlow AI (司南智枢)",
+    affil: "Shanghai Jiao Tong University · Shanghai Innovation Institute",
+    html: `
+<h2>About Me</h2>
+<p>I am the founder of <a href="https://iflowai.cn" target="_blank">iFlow AI (司南智枢)</a> and a Ph.D. student (class of 2026) jointly trained by Shanghai Jiao Tong University and Shanghai Innovation Institute, advised by Prof. <a href="https://thinklab.sjtu.edu.cn/" target="_blank">Junchi Yan</a>.</p>
+<p>My research focuses on <b>agentic post-training of large language models</b>: building verifiable environments and high-quality data, and using reinforcement learning to improve long-horizon decision-making and task completion of agents in real-world domains such as <b>coding</b> and <b>finance</b>.</p>
+<p>At iFlow AI, we build financial intelligence:</p>
+<ul>
+  <li>Financial AI solutions for financial institutions and professional investors;</li>
+  <li>Post-training data and customized training-environment sandboxes that strengthen the financial capabilities of foundation models.</li>
+</ul>
+<h2>News</h2>
+<ul>
+  <li><span class="date">2026.11</span> iFlow AI's financial training-environment sandbox was purchased by a leading internet company.</li>
+</ul>
+<h2>Education</h2>
+<ul>
+  <li><b>Shanghai Jiao Tong University &amp; Shanghai Innovation Institute</b>, Ph.D. student (joint program) <span class="date">2026 – present</span><br>Advisor: Prof. <a href="https://thinklab.sjtu.edu.cn/" target="_blank">Junchi Yan</a></li>
+  <li><b>Shanghai Jiao Tong University</b>, B.S. <span class="date">2022 – 2026</span></li>
+</ul>
+<h2>Experience</h2>
+<ul>
+  <li><b>iFlow AI (司南智枢)</b>, Founder</li>
+  <li>Previously interned at <b>Shanghai AI Laboratory</b>, <b>miHoYo</b>, <b>Yaojinghe Capital</b>, and <b>Tencent</b>.</li>
+</ul>
+<h2>Honors &amp; Awards</h2>
+<ul>
+  <li>National Scholarship, China</li>
+</ul>`
+  }
 };
 function render(lang){
   const d = I18N[lang] || I18N.zh;
